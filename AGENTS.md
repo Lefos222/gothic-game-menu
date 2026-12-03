@@ -29,6 +29,10 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
+## Menu controls
+
+- Use the shared Button's menu variant and size for game-menu controls so gothic styling keeps the common focus and disabled behavior.
+
 ## Linting
 
 The `lint` script runs ESLint, then Oxlint with the strict rule set in

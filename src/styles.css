@@ -103,7 +103,7 @@
   grid-template-columns: 246px minmax(0, 1fr);
   width: 100%;
   height: 100dvh;
-  min-height: 620px;
+  min-height: 0;
   overflow: hidden;
   background: var(--obsidian);
 }
@@ -225,7 +225,7 @@
   font-family: var(--font-heading);
   font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.13em;
+  letter-spacing: 0;
   color: var(--gold);
   text-shadow: 0 0 16px color-mix(in oklab, var(--blood-bright) 45%, transparent);
   animation: brand-breathe 4s ease-in-out infinite;
@@ -234,8 +234,8 @@
 .brand-kicker,
 .player-overline {
   font-family: var(--font-heading);
-  font-size: 7px;
-  letter-spacing: 0.16em;
+  font-size: 8px;
+  letter-spacing: 0;
   text-transform: uppercase;
   color: var(--muted-foreground);
 }
@@ -347,7 +347,7 @@
   overflow: hidden;
   font-family: var(--font-heading);
   font-size: 13px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   color: var(--foreground);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -393,8 +393,8 @@
 .nav-heading > span:first-child {
   flex-shrink: 0;
   font-family: var(--font-heading);
-  font-size: 8px;
-  letter-spacing: 0.16em;
+  font-size: 9px;
+  letter-spacing: 0;
   text-transform: uppercase;
   color: var(--gold-muted);
 }
@@ -410,8 +410,13 @@
   min-height: 0;
   flex: 1;
   flex-direction: column;
-  justify-content: center;
-  gap: 3px;
+  justify-content: flex-start;
+  gap: 5px;
+  padding: 4px 4px 8px 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-muted) transparent;
 }
 
 .realm-link {
@@ -421,14 +426,15 @@
   align-items: center;
   gap: 9px;
   width: 100%;
-  min-height: 38px;
+  min-height: 42px;
+  flex-shrink: 0;
   padding: 0 10px 0 12px;
   overflow: hidden;
   cursor: pointer;
   text-align: left;
-  color: color-mix(in oklab, var(--foreground) 68%, transparent);
+  color: color-mix(in oklab, var(--foreground) 85%, transparent);
   background: transparent;
-  border: 1px solid transparent;
+  border: 1px solid color-mix(in oklab, var(--gold) 8%, transparent);
   clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
   transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
@@ -495,9 +501,9 @@
   position: relative;
   overflow: hidden;
   font-family: var(--font-heading);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.065em;
+  letter-spacing: 0;
   text-overflow: ellipsis;
   text-transform: uppercase;
   white-space: nowrap;
@@ -507,8 +513,8 @@
   position: relative;
   padding: 2px 4px;
   font-family: var(--font-heading);
-  font-size: 6px;
-  letter-spacing: 0.08em;
+  font-size: 8px;
+  letter-spacing: 0;
   color: var(--blood-bright);
   border: 1px solid color-mix(in oklab, var(--blood-bright) 32%, transparent);
 }
@@ -563,64 +569,12 @@
 .menu-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
+  flex-shrink: 0;
   gap: 10px;
   margin-top: 14px;
   padding: 12px 4px 0;
   border-top: 1px solid color-mix(in oklab, var(--gold) 12%, transparent);
-}
-
-.realm-status {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.status-rune {
-  display: grid;
-  width: 29px;
-  height: 29px;
-  place-items: center;
-  transform: rotate(45deg);
-  border: 1px solid color-mix(in oklab, var(--gold-muted) 55%, transparent);
-  color: var(--gold-muted);
-}
-
-.status-rune svg {
-  width: 13px;
-  transform: rotate(-45deg);
-}
-
-.realm-status > div {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.realm-status strong {
-  font-family: var(--font-heading);
-  font-size: 8px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold-muted);
-}
-
-.realm-status div > span {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 9px;
-  color: var(--muted-foreground);
-}
-
-.realm-status i {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 6px var(--gold);
-  animation: status-pulse 2s ease-in-out infinite;
 }
 
 .effects-toggle,
@@ -634,8 +588,9 @@
 }
 
 .effects-toggle {
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
+  transition: color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .effects-toggle:hover {
@@ -716,9 +671,9 @@
 .scene-heading h1 {
   margin: 8px 0 2px;
   font-family: var(--font-heading);
-  font-size: clamp(24px, 2.4vw, 38px);
+  font-size: 32px;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0;
   text-transform: uppercase;
   color: var(--gold);
   text-shadow: 0 2px 20px var(--obsidian), 0 0 24px color-mix(in oklab, var(--blood) 30%, transparent);
@@ -786,11 +741,6 @@
   52% { transform: scale(1); }
 }
 
-@keyframes status-pulse {
-  0%, 100% { opacity: 0.45; }
-  50% { opacity: 1; }
-}
-
 @keyframes scene-reveal {
   from { transform: scale(1.025); filter: brightness(0.7); }
   to { transform: scale(1); filter: brightness(1); }
@@ -820,6 +770,7 @@
     position: fixed;
     inset: 0 auto 0 0;
     width: min(246px, 84vw);
+    padding-top: 68px;
     transform: translateX(-102%);
     transition: transform 240ms ease;
   }
@@ -862,7 +813,7 @@
   .mobile-menu-toggle span {
     font-family: var(--font-heading);
     font-size: 9px;
-    letter-spacing: 0.08em;
+    letter-spacing: 0;
     text-transform: uppercase;
   }
 

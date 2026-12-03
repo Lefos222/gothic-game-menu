@@ -11,7 +11,6 @@ import {
   Menu,
   Rabbit,
   Settings,
-  Shield,
   Skull,
   Sparkles,
   Swords,
@@ -21,6 +20,7 @@ import {
   X,
 } from "lucide-react";
 import { dawnLogoUrl, innSceneUrl, playerPortraitUrl } from "@/lib/dawn-assets";
+import { Button } from "@/components/ui/button";
 
 const navigation = [
   { name: "The Inn", icon: Wine },
@@ -60,7 +60,9 @@ export function GameMenu(): ReactElement {
 
   return (
     <main className={`menu-shell ${effectsOn ? "" : "effects-off"}`}>
-      <button
+      <Button
+        variant="menu"
+        size="menu"
         className="mobile-menu-toggle"
         type="button"
         aria-label={menuOpen ? "Close game menu" : "Open game menu"}
@@ -71,10 +73,12 @@ export function GameMenu(): ReactElement {
       >
         {menuOpen ? <X /> : <Menu />}
         <span>{menuOpen ? "Close" : "Menu"}</span>
-      </button>
+      </Button>
 
       {menuOpen && (
-        <button
+        <Button
+          variant="menu"
+          size="menu"
           className="menu-scrim"
           type="button"
           aria-label="Close game menu"
@@ -131,7 +135,9 @@ export function GameMenu(): ReactElement {
 
         <nav className="realm-nav" aria-label="Realm destinations">
           {navigation.map(({ name, icon: Icon, note }) => (
-            <button
+            <Button
+              variant="menu"
+              size="menu"
               className={`realm-link ${selected === name ? "selected" : ""}`}
               type="button"
               key={name}
@@ -145,19 +151,14 @@ export function GameMenu(): ReactElement {
               <span className="link-label">{name}</span>
               {note !== undefined && <span className={`link-note ${name === "Mail" ? "mail-note" : ""}`}>{note}</span>}
               <ChevronRight className="link-arrow" aria-hidden="true" />
-            </button>
+            </Button>
           ))}
         </nav>
 
         <footer className="menu-footer">
-          <div className="realm-status">
-            <span className="status-rune" aria-hidden="true"><Shield /></span>
-            <div>
-              <strong>Realm I</strong>
-              <span><i /> Nightfall online</span>
-            </div>
-          </div>
-          <button
+          <Button
+            variant="menu"
+            size="menu"
             className="effects-toggle"
             type="button"
             aria-label={effectsOn ? "Disable menu effects" : "Enable menu effects"}
@@ -168,7 +169,7 @@ export function GameMenu(): ReactElement {
             }}
           >
             {effectsOn ? <Sparkles /> : <Settings />}
-          </button>
+          </Button>
         </footer>
       </aside>
 
